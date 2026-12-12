@@ -139,7 +139,8 @@ onMounted(loadSkills)
 
 <style scoped>
 /* ---- 视图容器：卡片网格占满整个视图，内容超高时整体纵向滚动 ---- */
-.mgr-view { height: 100%; overflow-y: auto; padding: 16px 20px; }
+/* border-box：content-box 下 height:100% 只算内容区，再加上下 padding 就高出父容器被裁掉，底部永远滚不到 */
+.mgr-view { height: 100%; overflow-y: auto; padding: 16px 20px; box-sizing: border-box; }
 .mgr-tip { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 12px; }
 .empty { margin-top: 40px; }
 

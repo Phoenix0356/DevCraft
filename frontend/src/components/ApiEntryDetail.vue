@@ -539,7 +539,8 @@ watch(() => props.entry?.id, (id) => {
 
 <style scoped>
 /* 右栏：整栏纵向滚动，父级给宽度（min-width:0 保证长路径能省略号而非撑破布局） */
-.ed { height: 100%; overflow-y: auto; padding: 14px 16px; min-width: 0; font-size: 13px; }
+/* border-box：content-box 下 height:100% 只算内容区，再加上下 padding 就高出父容器被裁掉，底部永远滚不到 */
+.ed { height: 100%; overflow-y: auto; padding: 14px 16px; min-width: 0; font-size: 13px; box-sizing: border-box; }
 .ed-empty { margin-top: 60px; }
 .ed-loading { font-size: 12px; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
 .mono { font-family: Consolas, Menlo, monospace; }

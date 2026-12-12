@@ -339,7 +339,8 @@ async function toggleDocText() {
 
 <style scoped>
 /* 右栏：整栏纵向滚动（观感与 ApiEntryDetail 对齐） */
-.evd { height: 100%; overflow-y: auto; padding: 14px 16px; min-width: 0; font-size: 13px; }
+/* border-box：content-box 下 height:100% 只算内容区，再加上下 padding 就高出父容器被裁掉，底部永远滚不到 */
+.evd { height: 100%; overflow-y: auto; padding: 14px 16px; min-width: 0; font-size: 13px; box-sizing: border-box; }
 .evd-empty { margin-top: 60px; }
 .evd-loading { font-size: 12px; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
 .evd-fail { color: rgba(224,108,117,0.9); }
